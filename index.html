@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>다음 강의는 당신의 의견으로 만들어집니다 | 잔재미코딩</title>
+<meta name="description" content="5분 서베이에 참여하고 잔재미코딩 무료 수강권 5명, 30% 할인 쿠폰 100명 추첨에 응모하세요.">
+<style>
+  :root {
+    --navy-900: #0a1128;
+    --navy-800: #0f1a3a;
+    --navy-700: #16244f;
+    --navy-600: #1f3066;
+    --orange: #ff7a1a;
+    --orange-dark: #e8650a;
+    --text: #e8ecf8;
+    --muted: #9aa6c7;
+    --line: rgba(255,255,255,.1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    background: var(--navy-900);
+    color: var(--text);
+    line-height: 1.7;
+  }
+  .container { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+  section { padding: 72px 0; }
+  section.alt { background: var(--navy-800); }
+  h2 { font-size: 1.8rem; text-align: center; margin-bottom: 8px; }
+  h2 em { font-style: normal; color: var(--orange); }
+  .sub { text-align: center; color: var(--muted); margin-bottom: 40px; }
+
+  /* CTA: 모든 버튼 주황 통일 */
+  .btn {
+    display: inline-block; background: var(--orange); color: #fff;
+    font-weight: 700; font-size: 1.1rem; padding: 16px 40px; border-radius: 12px;
+    text-decoration: none; transition: transform .15s, background .15s, box-shadow .15s;
+    box-shadow: 0 8px 22px rgba(255,122,26,.35);
+  }
+  .btn:hover { background: var(--orange-dark); transform: translateY(-2px); }
+  .btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  .btn.small { padding: 10px 22px; font-size: .95rem; box-shadow: none; }
+
+  /* 헤더 */
+  header.top { position: sticky; top: 0; z-index: 10; background: rgba(10,17,40,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  header.top .container { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  header.top img { height: 36px; display: block; }
+
+  /* 히어로 */
+  .hero { text-align: center; padding: 96px 0 88px; background: radial-gradient(circle at 50% 0%, var(--navy-600), var(--navy-900) 70%); }
+  .badge { display: inline-block; border: 1px solid var(--orange); color: var(--orange); padding: 6px 16px; border-radius: 999px; font-size: .9rem; margin-bottom: 22px; }
+  .hero h1 { font-size: 2.6rem; line-height: 1.3; margin-bottom: 18px; }
+  .hero h1 em { font-style: normal; color: var(--orange); }
+  .hero p { color: var(--muted); font-size: 1.1rem; margin-bottom: 34px; }
+  .hero .note { margin-top: 14px; font-size: .9rem; color: var(--muted); }
+
+  /* 혜택 */
+  .prize-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  .prize { background: var(--navy-700); border: 1px solid var(--line); border-radius: 20px; padding: 36px 28px; text-align: center; }
+  .prize.first { border-color: var(--orange); box-shadow: 0 0 0 1px var(--orange) inset; }
+  .prize .rank { color: var(--orange); font-weight: 700; margin-bottom: 6px; }
+  .prize h3 { font-size: 1.4rem; margin-bottom: 8px; }
+  .prize p { color: var(--muted); }
+  .prize .count { display: inline-block; margin-top: 14px; background: var(--orange); color: #fff; padding: 4px 14px; border-radius: 999px; font-size: .9rem; font-weight: 700; }
+
+  /* 참여 방법 */
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .step { background: var(--navy-700); border: 1px solid var(--line); border-radius: 16px; padding: 26px 18px; text-align: center; }
+  .step .num { width: 42px; height: 42px; margin: 0 auto 12px; border-radius: 50%; background: var(--orange); color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .step h3 { font-size: 1.05rem; }
+  .step p { font-size: .9rem; color: var(--muted); }
+
+  /* 서베이 미리보기 */
+  .preview { max-width: 640px; margin: 0 auto; background: var(--navy-700); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+  .preview-head { background: var(--navy-600); padding: 16px 24px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
+  .preview-head span { font-size: .85rem; color: var(--orange); font-weight: 500; }
+  .q { padding: 20px 24px; border-top: 1px solid var(--line); }
+  .q h3 { font-size: 1rem; margin-bottom: 10px; }
+  .q h3 small { color: var(--orange); margin-right: 6px; }
+  .opts { display: flex; flex-wrap: wrap; gap: 8px; }
+  .opts span { border: 1px solid var(--line); border-radius: 999px; padding: 4px 14px; font-size: .88rem; color: var(--muted); }
+  .preview-note { text-align: center; color: var(--muted); font-size: .85rem; margin-top: 16px; }
+
+  /* 일정 */
+  .timeline { max-width: 600px; margin: 0 auto; display: grid; gap: 16px; }
+  .tl-item { display: grid; grid-template-columns: 120px 1fr; gap: 16px; background: var(--navy-700); border: 1px solid var(--line); border-radius: 14px; padding: 20px 24px; }
+  .tl-item dt { color: var(--orange); font-weight: 700; }
+
+  /* FAQ */
+  .faq { max-width: 720px; margin: 0 auto; }
+  details { background: var(--navy-700); border: 1px solid var(--line); border-radius: 12px; margin-bottom: 12px; padding: 0 22px; }
+  summary { cursor: pointer; padding: 18px 0; font-weight: 700; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--orange); font-size: 1.3rem; line-height: 1; }
+  details[open] summary::after { content: "−"; }
+  details p { color: var(--muted); padding-bottom: 18px; }
+
+  /* 최종 CTA */
+  .final { text-align: center; background: radial-gradient(circle at 50% 100%, var(--navy-600), var(--navy-900) 70%); }
+  .final p { color: var(--muted); margin-bottom: 28px; }
+
+  footer { background: #060b1c; color: var(--muted); text-align: center; padding: 36px 20px; font-size: .9rem; }
+  footer strong { color: #fff; }
+  footer a { color: var(--text); }
+
+  @media (max-width: 720px) {
+    .steps { grid-template-columns: repeat(2, 1fr); }
+    .prize-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 1.9rem; }
+    section { padding: 52px 0; }
+    .tl-item { grid-template-columns: 1fr; gap: 4px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- 1. 헤더 -->
+<header class="top">
+  <div class="container">
+    <img src="logo2026_main.png" alt="잔재미코딩 로고">
+    <a class="btn small" href="https://forms.gle/example" target="_blank" rel="noopener">서베이 참여하기</a>
+  </div>
+</header>
+
+<main>
+  <!-- 2. 히어로 -->
+  <section class="hero">
+    <div class="container">
+      <span class="badge">🎁 학습자 서베이 이벤트</span>
+      <h1>다음 강의는<br><em>당신의 의견</em>으로 만들어집니다</h1>
+      <p>5분만 응답하고 무료 수강권·할인 쿠폰 추첨에 자동 응모하세요.<br>입문자도, 기존 수강생도 누구나 참여할 수 있어요.</p>
+      <a class="btn" href="https://forms.gle/example" target="_blank" rel="noopener">서베이 참여하기 →</a>
+      <p class="note">구글 폼 · 약 5분 소요 · 응답 시 자동 응모</p>
+    </div>
+  </section>
+
+  <!-- 3. 혜택 안내 -->
+  <section class="alt" id="prizes">
+    <div class="container">
+      <h2>이벤트 <em>혜택</em></h2>
+      <p class="sub">응답해 주신 분들께 드리는 선물</p>
+      <div class="prize-grid">
+        <div class="prize first">
+          <div class="rank">🥇 1등</div>
+          <h3>잔재미코딩 무료 수강권</h3>
+          <p>원하는 강의를 직접 선택하세요</p>
+          <span class="count">5명 추첨</span>
+        </div>
+        <div class="prize">
+          <div class="rank">🥈 2등</div>
+          <h3>모든 강의 30% 할인 쿠폰</h3>
+          <p>잔재미코딩 전 강의에 사용 가능</p>
+          <span class="count">응답자 100명</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 참여 방법 -->
+  <section id="how">
+    <div class="container">
+      <h2>참여 <em>방법</em></h2>
+      <p class="sub">간단한 4단계면 끝!</p>
+      <div class="steps">
+        <div class="step"><div class="num">1</div><h3>페이지 둘러보기</h3><p>이벤트 내용을 확인해요</p></div>
+        <div class="step"><div class="num">2</div><h3>버튼 클릭</h3><p>"서베이 참여하기"를 눌러요</p></div>
+        <div class="step"><div class="num">3</div><h3>5분 응답</h3><p>구글 폼에 의견을 남겨요</p></div>
+        <div class="step"><div class="num">4</div><h3>자동 응모</h3><p>제출하면 추첨 응모 완료</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 서베이 미리보기 -->
+  <section class="alt" id="preview">
+    <div class="container">
+      <h2>서베이 <em>미리보기</em></h2>
+      <p class="sub">이런 질문들을 만나게 돼요</p>
+      <div class="preview">
+        <div class="preview-head">잔재미코딩 학습자 서베이 <span>예시 화면</span></div>
+        <div class="q">
+          <h3><small>Q1</small>현재 학습 수준은 어느 정도인가요?</h3>
+          <div class="opts"><span>입문</span><span>초급</span><span>중급</span><span>고급</span></div>
+        </div>
+        <div class="q">
+          <h3><small>Q2</small>가장 관심 있는 분야는 무엇인가요?</h3>
+          <div class="opts"><span>프로그래밍</span><span>AI</span><span>데이터</span><span>웹 개발</span><span>기타</span></div>
+        </div>
+        <div class="q">
+          <h3><small>Q3</small>다음에 듣고 싶은 강의를 자유롭게 적어주세요.</h3>
+          <div class="opts"><span>주관식 응답</span></div>
+        </div>
+      </div>
+      <p class="preview-note">※ 실제 문항은 구글 폼에서 확인할 수 있으며, 위 내용은 이해를 돕기 위한 예시입니다.</p>
+    </div>
+  </section>
+
+  <!-- 6. 응모 기간 -->
+  <section id="schedule">
+    <div class="container">
+      <h2>응모 <em>기간</em></h2>
+      <p class="sub">기간 내에 참여해 주세요</p>
+      <dl class="timeline">
+        <div class="tl-item"><dt>응모 기간</dt><dd>4주간 <!-- TODO: 실제 시작/종료일로 교체 (placeholder) --></dd></div>
+        <div class="tl-item"><dt>당첨자 발표</dt><dd>응모 마감 후 1주 이내 (개별 연락)</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 7. FAQ -->
+  <section class="alt" id="faq">
+    <div class="container">
+      <h2>자주 묻는 <em>질문</em></h2>
+      <p class="sub">궁금한 점을 확인해 보세요</p>
+      <div class="faq">
+        <details>
+          <summary>누가 참여할 수 있나요?</summary>
+          <p>잔재미코딩 강의에 관심 있는 분이라면 입문자, 기존 수강생 누구나 참여할 수 있습니다.</p>
+        </details>
+        <details>
+          <summary>서베이는 얼마나 걸리나요?</summary>
+          <p>구글 폼 기준으로 약 5분 정도 걸립니다.</p>
+        </details>
+        <details>
+          <summary>따로 응모 신청을 해야 하나요?</summary>
+          <p>아니요. 서베이를 제출하시면 자동으로 추첨에 응모됩니다.</p>
+        </details>
+        <details>
+          <summary>당첨 여부는 어떻게 알 수 있나요?</summary>
+          <p>응모 마감 후 1주 이내에 당첨자께 개별 연락드립니다.</p>
+        </details>
+        <details>
+          <summary>무료 수강권은 어떤 강의에 쓸 수 있나요?</summary>
+          <p>1등 당첨자는 원하는 강의를 직접 선택할 수 있습니다.</p>
+        </details>
+        <details>
+          <summary>기타 문의는 어디로 하나요?</summary>
+          <p><a href="mailto:contact@fun-coding.org" style="color:var(--orange)">contact@fun-coding.org</a>로 문의해 주세요.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. 최종 CTA -->
+  <section class="final">
+    <div class="container">
+      <h2>지금 <em>의견</em>을 들려주세요</h2>
+      <p>여러분의 한마디가 다음 강의의 방향이 됩니다.</p>
+      <a class="btn" href="https://forms.gle/example" target="_blank" rel="noopener">서베이 참여하기 →</a>
+    </div>
+  </section>
+</main>
+
+<!-- 9. 푸터 -->
+<footer>
+  <p><strong>잔재미코딩</strong> — 입문자도 단계별로 따라올 수 있는 IT·AI 교육 플랫폼.</p>
+  <p style="margin-top:8px;">
+    <a href="https://fun-coding.org" target="_blank" rel="noopener">fun-coding.org</a> ·
+    <a href="https://school.fun-coding.org" target="_blank" rel="noopener">school.fun-coding.org</a>
+  </p>
+  <p style="margin-top:8px;">문의: <a href="mailto:contact@fun-coding.org">contact@fun-coding.org</a></p>
+</footer>
+
+</body>
+</html>
